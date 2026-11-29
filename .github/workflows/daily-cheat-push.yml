@@ -27,7 +27,7 @@ jobs:
 
       - name: Refresh from origin/main
         run: |
-          git fetch origin main>
+          git fetch origin main
           git reset --hard FETCH_HEAD
 
       - name: Check account-wide UTC contributions
@@ -41,9 +41,9 @@ jobs:
         if: steps.prepare.outputs.should_commit == 'true'
         env:
           COMMIT_MESSAGE: ${{ steps.prepare.outputs.commit_message }}
-          GIT_AUTHOR_NAME: iging
+          GIT_AUTHOR_NAME: whoisiyann
           GIT_AUTHOR_EMAIL: ${{ vars.CHEAT_COMMIT_EMAIL }}
-          GIT_COMMITTER_NAME: iging
+          GIT_COMMITTER_NAME: whoisiyann
           GIT_COMMITTER_EMAIL: ${{ vars.CHEAT_COMMIT_EMAIL }}
         run: |
           git add -- site/index.html
